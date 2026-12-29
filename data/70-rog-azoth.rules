@@ -1,4 +1,6 @@
 # ASUS ROG Azoth: wired USB-C (1a83), 2.4 GHz dongle (1a85), ROG Omni receiver (1ace)
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a83", MODE="0660", GROUP="plugdev", TAG+="uaccess"
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a85", MODE="0660", GROUP="plugdev", TAG+="uaccess"
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ace", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+# Access for the user logged in at the machine
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a83|1a85|1ace", MODE="0660", TAG+="uaccess"
+# Also allow the plugdev group where it exists (Debian/Ubuntu). Keep this on its own
+# line: distros without the group skip it, and the rule above still applies.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a83|1a85|1ace", GROUP="plugdev"
